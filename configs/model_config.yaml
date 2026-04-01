@@ -1,0 +1,38 @@
+data:
+  n_transactions: 100000
+  fraud_ratio: 0.0017
+  test_size: 0.2
+  random_state: 42
+
+features:
+  numerical:
+    - amount
+    - distance_from_home
+    - transactions_last_hour
+    - avg_amount_last_24h
+    - customer_age
+  categorical:
+    - merchant_category
+    - card_type
+  boolean:
+    - is_international
+    - is_online
+
+training:
+  imbalance_method: "smote"
+  cv_folds: 5
+  optimize_threshold: true
+  false_negative_cost: 500
+  false_positive_cost: 10
+
+models:
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.1
+    scale_pos_weight: 588
+  lightgbm:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.1
+    is_unbalance: true
